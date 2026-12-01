@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-25T09:04:08+01:00",
+  "generated": "2026-12-01T10:45:35+01:00",
   "timezone": "Europe/Budapest",
   "days": [
     {
@@ -70,16 +70,40 @@
     },
     {
       "date": "2026-11-25",
-      "prompts": 2,
-      "sessions": 1,
-      "tokens": 306767
+      "prompts": 8,
+      "sessions": 4,
+      "tokens": 2745959
+    },
+    {
+      "date": "2026-11-26",
+      "prompts": 9,
+      "sessions": 3,
+      "tokens": 2723655
+    },
+    {
+      "date": "2026-11-28",
+      "prompts": 9,
+      "sessions": 3,
+      "tokens": 2098915
+    },
+    {
+      "date": "2026-11-29",
+      "prompts": 25,
+      "sessions": 2,
+      "tokens": 2011245
+    },
+    {
+      "date": "2026-11-30",
+      "prompts": 17,
+      "sessions": 6,
+      "tokens": 5207788
     }
   ],
   "totals": {
-    "prompts": 176,
-    "sessions": 49,
-    "tokens": 17329646,
-    "activeDays": 12,
+    "prompts": 242,
+    "sessions": 66,
+    "tokens": 31810441,
+    "activeDays": 16,
     "firstDay": "2026-11-02"
   }
 }
