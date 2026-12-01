@@ -4,9 +4,11 @@
 
 Personal portfolio of **Zalan Birtalan** — student developer, founder of ALAN BIRTH.
 
+**v5 — remix.** Three studio sites melted into one: a Maya Khalil-style system-check boot that dissolves pixel by pixel, a thermal contour shader you can bend with the pointer and melt with a click (three channels), a calm Studio Blunt-style project list with **Shuffle** — every column re-typed with a block cursor — plus a draggable, jelly grid view, a Lab of live experiments (ASCII, murmuration, draw), and a Propagande-style full-screen case view with a See live row. Two images were generated with Higgsfield. Still plain HTML, CSS and JavaScript, no build step.
+
 **v4 — studio.** Black, one huge wordmark over a real-time WebGL glass prism (a single fragment shader, no libraries), numbered sections (/01 studio · /02 works · /03 about · /04 services · /05 contact), full-screen works that stack as you scroll with a "See live" row for every site, and a dated index of all projects — Politika360, Login Pages, ALAN BIRTH, Claude PurpleTeam, Second Brain and this site. Inspired by studio sites like alche.studio and propagande.studio. Still plain HTML, CSS and JavaScript, no build step.
 
-Earlier designs stay online: [`v3.html`](v3.html) (index), [`v2.html`](v2.html) (editorial), [`v1.html`](v1.html) (aurora).
+Earlier designs stay online: [`v4.html`](v4.html) (studio), [`v3.html`](v3.html) (index), [`v2.html`](v2.html) (editorial), [`v1.html`](v1.html) (aurora).
 
 ## Features
 - All content in one file: [`assets/js/data.js`](assets/js/data.js) (the site, `v3.html`, `v2.html`, `v1.html` and the CV all render from it; `archived: true` keeps a project out of v4)
@@ -24,7 +26,8 @@ Earlier designs stay online: [`v3.html`](v3.html) (index), [`v2.html`](v2.html) 
 ## Structure
 | Path | What |
 |---|---|
-| `index.html`, `v4/` | the live site (v4) — `v4/style.css`, `v4/main.js`, `v4/gl.js` (WebGL hero) |
+| `index.html`, `v5/` | the live site (v5) — `v5/style.css`, `v5/main.js`, `v5/gl.js` (thermal shader), `v5/lab.js` (experiments), `v5/img/` |
+| `v4.html`, `v4/` | the "studio" design (WebGL prism), kept for reference |
 | `v3.html`, `v3/` | the "index" design, kept for reference; project images live in `v3/img/` (`scripts/build-covers.py`) |
 | `v2.html`, `v2/` | the "editorial" design, kept for reference (`v2/activity.{js,css}` is still used by v3) |
 | `v1.html`, `assets/css`, `assets/js/main.js` | the first "Aurora" design, kept for reference |

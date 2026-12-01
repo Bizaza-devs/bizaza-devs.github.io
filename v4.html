@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Bizaza — Zalan Birtalan, creative developer</title>
+  <meta name="description" content="Zalan Birtalan (bizaza): student creative developer from Budapest and founder of ALAN BIRTH. Websites, stores, systems and AI tooling — built by hand.">
+  <meta name="theme-color" content="#0a0a0a">
+  <meta property="og:title" content="Bizaza — Zalan Birtalan, creative developer">
+  <meta property="og:description" content="Websites, stores, systems and AI tooling — built by hand in Budapest.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://bizaza-devs.github.io/v3/img/portfolio-desktop.webp">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23E1251B'/%3E%3Ctext x='16' y='22' font-family='Arial,sans-serif' font-weight='900' font-size='15' fill='white' text-anchor='middle'%3EZB%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <!-- ?v= : bump on every release -->
+  <link rel="stylesheet" href="v4/style.css?v=1">
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.add("js");
+      if (/[?&]shot=1/.test(location.search)) d.classList.add("shot");
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) d.classList.add("calm");
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#works">Skip to the works</a>
+
+  <!-- LOADER: counts to 100, then lifts -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <span class="loader__mark">ZB</span>
+    <span class="loader__count" id="loaderCount">000</span>
+    <span class="loader__line"><i id="loaderBar"></i></span>
+  </div>
+
+  <header class="hdr">
+    <a class="hdr__logo" href="#top" aria-label="Bizaza, back to top">
+      <span class="hdr__box">ZB</span><span class="hdr__name">Bizaza<sup>®</sup></span>
+    </a>
+    <nav class="hdr__nav" aria-label="Main">
+      <a href="#works" data-nav="works"><i>02</i>Works</a>
+      <a href="#about" data-nav="about"><i>03</i>About</a>
+      <a href="#services" data-nav="services"><i>04</i>Services</a>
+      <a href="#contact" data-nav="contact"><i>05</i>Contact</a>
+    </nav>
+    <div class="hdr__right">
+      <span class="hdr__clock"><span>BUD</span> <span class="js-clock">--:--:--</span></span>
+      <a class="pill" href="#contact">Start a project <span aria-hidden="true">↗</span></a>
+      <button class="hdr__menu" type="button" id="menuBtn" aria-expanded="false" aria-controls="menu">Menu</button>
+    </div>
+  </header>
+
+  <!-- mobile menu -->
+  <div class="menu" id="menu" hidden>
+    <nav aria-label="Mobile">
+      <a href="#works"><i>02</i>Works</a>
+      <a href="#about"><i>03</i>About</a>
+      <a href="#services"><i>04</i>Services</a>
+      <a href="#contact"><i>05</i>Contact</a>
+    </nav>
+  </div>
+
+  <!-- left rail: where am I (desktop) -->
+  <nav class="rail" aria-hidden="true">
+    <a href="#top" data-rail="top">Top</a>
+    <a href="#works" data-rail="works">Works</a>
+    <a href="#about" data-rail="about">About</a>
+    <a href="#services" data-rail="services">Services</a>
+    <a href="#contact" data-rail="contact">Contact</a>
+    <span class="rail__ticks"></span>
+  </nav>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="top" aria-labelledby="heroTitle">
+      <canvas class="hero__gl" id="gl" aria-hidden="true"></canvas>
+      <div class="hero__grid" aria-hidden="true"></div>
+      <div class="hero__hud" aria-hidden="true">
+        <span class="hud hud--tl">(Portfolio — 2026)<br>Index v4</span>
+        <span class="hud hud--tr">47.49°N 19.04°E<br>Budapest, HU</span>
+      </div>
+      <h1 class="hero__title" id="heroTitle">
+        <span class="sr">Zalan Birtalan — Bizaza, creative developer</span>
+        <span class="word" aria-hidden="true"><span>B</span><span>I</span><span>Z</span><span>A</span><span>Z</span><span>A</span></span>
+      </h1>
+      <div class="hero__foot">
+        <p class="hero__who"><b>Zalan Birtalan</b><br>Creative developer &amp; founder of ALAN BIRTH</p>
+        <p class="hero__lead" id="heroLead">Building refined things on the web — brands, stores, systems and tools — with precision and a lot of curiosity.</p>
+        <p class="hero__scroll" aria-hidden="true"><span>(Scroll)</span><span>/00</span></p>
+      </div>
+    </section>
+
+    <!-- 00 STUDIO -->
+    <section class="studio" id="studio" aria-labelledby="studioTitle">
+      <div class="sec-head">
+        <span class="sec-num">/01</span>
+        <h2 class="sec-title" id="studioTitle">The studio</h2>
+        <span class="sec-sub">Every detail, from concept to launch.</span>
+      </div>
+      <p class="statement" id="statement">I'm a one-person studio in Budapest. I design and build websites, online stores and the systems behind them — from my own streetwear brand ALAN BIRTH to a political news app for young voters. I take ownership of every layer: the idea, the interface, the motion, the code and the launch.</p>
+      <div class="studio__cols">
+        <div class="col">
+          <h3 class="label">Focus</h3>
+          <p>I get involved early, test ideas fast and keep the craft visible: type, motion and performance get the same care as the code underneath. Plain HTML, CSS and JavaScript when it's enough — frameworks when they earn their place.</p>
+        </div>
+        <div class="col">
+          <h3 class="label">Now</h3>
+          <ul class="now" id="now"></ul>
+        </div>
+        <div class="col col--log">
+          <h3 class="label">Log</h3>
+          <ol class="log" id="log"></ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 WORKS -->
+    <section class="works" id="works" aria-labelledby="worksTitle">
+      <div class="sec-head">
+        <span class="sec-num">/02</span>
+        <h2 class="sec-title" id="worksTitle">Works <sup id="worksCount"></sup></h2>
+        <span class="sec-sub">Live sites, tools and systems. Scroll to explore →</span>
+      </div>
+      <div class="cases" id="cases"></div>
+
+      <div class="index">
+        <div class="index__head">
+          <h3 class="label">Index</h3>
+          <span class="label">Date</span><span class="label">Project</span><span class="label">Tags</span><span class="label">Link</span>
+        </div>
+        <ol class="index__list" id="indexList"></ol>
+      </div>
+    </section>
+
+    <!-- 02 ABOUT -->
+    <section class="about" id="about" aria-labelledby="aboutTitle">
+      <div class="sec-head">
+        <span class="sec-num">/03</span>
+        <h2 class="sec-title" id="aboutTitle">About</h2>
+        <span class="sec-sub">Student, founder, builder.</span>
+      </div>
+      <div class="about__grid">
+        <div class="about__mission">
+          <h3 class="label">Mission</h3>
+          <p class="big">Make things on the web that feel <em>crafted</em> — and actually work on a Tuesday.</p>
+          <h3 class="label">Vision</h3>
+          <p class="big big--dim">Learn by shipping. Every project is a real product with real users.</p>
+        </div>
+        <div class="about__text">
+          <p id="aboutText"></p>
+          <div class="stats" id="stats"></div>
+          <a class="pill pill--ghost cv-link" download>Download CV (PDF) <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+      <ol class="timeline" id="timeline"></ol>
+    </section>
+
+    <!-- 03 SERVICES -->
+    <section class="services" id="services" aria-labelledby="servicesTitle">
+      <div class="sec-head">
+        <span class="sec-num">/04</span>
+        <h2 class="sec-title" id="servicesTitle">Services</h2>
+        <span class="sec-sub">Every technical layer of a project.</span>
+      </div>
+      <ul class="svc" id="svc"></ul>
+      <div class="marquee" aria-hidden="true"><div class="marquee__track" id="marquee"></div></div>
+    </section>
+
+    <!-- 04 CONTACT -->
+    <section class="contact" id="contact" aria-labelledby="contactTitle">
+      <div class="sec-head">
+        <span class="sec-num">/05</span>
+        <h2 class="sec-title" id="contactTitle">Contact</h2>
+        <span class="sec-sub">Internships, collaborations, or just a hello.</span>
+      </div>
+      <p class="contact__big">Got a project in mind?<br><span>Let's build it together.</span></p>
+      <div class="contact__mail">
+        <a class="mail" id="mail" href="#">—</a>
+        <button type="button" class="pill pill--ghost" id="copyMail">Copy email</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ftr">
+    <div class="ftr__word" aria-hidden="true">BIZAZA</div>
+    <div class="ftr__row">
+      <nav class="ftr__col" aria-label="Footer">
+        <a href="#top">Intro</a><a href="#works">Works</a><a href="#about">About</a><a href="#services">Services</a><a href="#contact">Contact</a>
+      </nav>
+      <div class="ftr__col" id="socials"></div>
+      <div class="ftr__col">
+        <span>Earlier versions</span>
+        <a href="v3.html">v3 — Index</a><a href="v2.html">v2 — Editorial</a><a href="v1.html">v1 — Aurora</a>
+      </div>
+      <div class="ftr__col ftr__end">
+        <span>Hand-built: HTML, CSS, JS &amp; one WebGL shader.</span>
+        <span>©Zalan Birtalan <span id="year">2026</span></span>
+        <a href="#top" class="totop">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- floating preview for the index list -->
+  <div class="peek" id="peek" aria-hidden="true"><img alt=""></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <noscript><p class="noscript">This portfolio renders its works from data with JavaScript. Please enable it.</p></noscript>
+
+  <script src="assets/js/data.js?v=10" defer></script>
+  <script src="v4/main.js?v=1" defer></script>
+  <script src="v4/gl.js?v=1" defer></script>
+</body>
+</html>

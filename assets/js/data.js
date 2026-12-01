@@ -77,7 +77,7 @@ window.PORTFOLIO = {
       id: "purpleteam", accent: "indigo",
       name: "Claude PurpleTeam",
       tags: ["Systems", "AI"],
-      cover: null,
+      cover: "v5/img/purpleteam-cover.webp",
       images: [],
       year: "2026",
       date: "2026-11-26",
