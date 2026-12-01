@@ -15,13 +15,19 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
   <!-- ?v= : bump on every release -->
-  <link rel="stylesheet" href="v5/style.css?v=6">
+  <link rel="stylesheet" href="v5/style.css?v=8">
   <script>
     (function () {
       var d = document.documentElement;
       d.classList.add("js");
       if (/[?&]shot=1/.test(location.search)) d.classList.add("shot");
       if (matchMedia("(prefers-reduced-motion: reduce)").matches) d.classList.add("calm");
+      // time-of-day theme (visitor's local time); the header button can pin day or night
+      var pref = null, n = new Date(), h = n.getHours() + n.getMinutes() / 60;
+      try { pref = localStorage.getItem("sky"); } catch (e) {}
+      var auto = h >= 21 || h < 5 ? "night" : h < 8 ? "dawn" : h < 17 ? "day" : "dusk";
+      d.setAttribute("data-sky", pref === "day" || pref === "night" ? pref : auto);
+      d.setAttribute("data-sky-mode", pref === "day" || pref === "night" ? pref : "auto");
     })();
   </script>
 </head>
@@ -52,6 +58,7 @@
       <a href="#contact">Contact</a>
       <span class="hdr__est"><i></i> Est. 2025</span>
     </nav>
+    <button class="hdr__sky" type="button" id="skyBtn" aria-label="Colour theme: follows your time of day">☾ Night</button>
     <a class="hdr__mark" href="#top" aria-hidden="true" tabindex="-1">ZB</a>
     <button class="hdr__menu" type="button" id="menuBtn" aria-expanded="false" aria-controls="menu">Menu</button>
   </header>
@@ -66,32 +73,39 @@
   </div>
 
   <main>
-    <!-- SIGNAL: the liquid shader. Move to bend, click to melt. -->
-    <section class="signal" id="top" aria-labelledby="sigTitle">
-      <canvas class="signal__gl" id="gl" aria-hidden="true"></canvas>
-      <div class="signal__scan" aria-hidden="true"></div>
-      <div class="signal__chan" aria-label="Signal channel">
-        <span>Out <b id="chanNo">01</b> <em id="chanName">Thermal</em></span>
-        <button type="button" id="chanUp" aria-label="Next channel">▲</button>
-        <button type="button" id="chanDown" aria-label="Previous channel">▼</button>
-      </div>
-      <div class="signal__copy">
-        <p class="px">Pixels, shaders,<br>stores &amp; systems.</p>
-        <p class="signal__lead">Creative developer and founder of ALAN BIRTH. I design and build websites, online stores, real-time visuals and the systems behind them — by hand, in Budapest.</p>
-      </div>
-      <h1 class="signal__word" id="sigTitle">
-        <span class="sr">Zalan Birtalan — Bizaza, creative developer</span>
-        <span class="word" aria-hidden="true" data-shuffle="BIZAZA">BIZAZA</span>
-      </h1>
-      <div class="signal__hud" aria-hidden="true">
-        <span>tx <b id="hudTx">0.500</b></span>
-        <span>ty <b id="hudTy">0.500</b></span>
-        <span>cook <b id="hudCook">0.0</b> ms</span>
-        <span><b id="hudFps">60</b> fps</span>
-        <span>seed <b id="hudSeed">0000</b></span>
-        <span class="signal__hint">Move to bend. Click to melt.</span>
+    <!-- LABEL: the landing is one woven garment label. Scroll to unstitch it. -->
+    <section class="tag" id="top" aria-labelledby="tagTitle">
+      <div class="tag__sticky">
+        <div class="tag__knit" aria-hidden="true"></div>
+        <p class="tag__side tag__side--l lbl">Collection FW26 · Lot <span id="lotNo">06</span></p>
+        <p class="tag__side tag__side--r lbl" id="tagHint">Scroll to unstitch ↓</p>
+        <canvas class="tag__moon" id="moon" aria-hidden="true"></canvas>
+        <div class="surface" id="surface" aria-hidden="true"><div class="surface__cyl" id="cyl"></div></div>
+        <p class="tag__hud lbl" id="skyHud" aria-live="off">t 0.000 · night</p>
+        <svg class="tag__threads" id="tagThreads" aria-hidden="true" preserveAspectRatio="none"></svg>
+        <div class="tag__hang" id="tagHang">
+          <div class="label" id="label">
+            <div class="label__fold" aria-hidden="true"><i></i></div>
+            <div class="label__row label__top">
+              <h1 id="tagTitle"><span class="sr">Zalan Birtalan — Bizaza, creative developer and founder of ALAN BIRTH. </span><span class="label__brand" aria-hidden="true" data-shuffle="BIZAZA">BIZAZA</span></h1>
+              <span class="label__size" title="Size = age">17</span>
+            </div>
+            <p class="label__row label__reg">® Reg. Budapest · RN 2009·10·07</p>
+            <dl class="label__row label__comp">
+              <div><dt>Shell</dt><dd>100% hand-written code</dd></div>
+              <div><dt>Templates</dt><dd>0%</dd></div>
+              <div><dt>Lining</dt><dd>Shopify Liquid · CSS</dd></div>
+              <div><dt>Filling</dt><dd>Curiosity</dd></div>
+            </dl>
+            <ul class="label__row label__care" aria-label="Care instructions"><li tabindex="0"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 9h26l-3 15H6z"/><path d="M3 9c3-3 5 3 8 0s5 3 8 0 5 3 10 0"/><text x="16" y="21" text-anchor="middle">&lt;/&gt;</text></svg><span>Wash at 30° — tested in CI</span></li><li tabindex="0"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 5l12 21H4z"/><path d="M7 26L25 6"/></svg><span>Do not bleach the git history</span></li><li tabindex="0"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 23h22l-2-9c-1-4-4-6-8-6H11"/><circle cx="16" cy="18" r="1.4" fill="currentColor"/></svg><span>Iron on low — no force-push</span></li><li tabindex="0"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="5" width="22" height="22"/><circle cx="16" cy="16" r="7"/><path d="M5 5l22 22"/></svg><span>Do not tumble-deploy on Fridays</span></li><li tabindex="0"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11"/><text x="16" y="20.5" text-anchor="middle">JS</text></svg><span>Professional clean: refactor only</span></li></ul>
+            <p class="label__row label__made">Made in Budapest, HU</p>
+            <p class="label__row label__by">Zalan Birtalan — creative developer &amp; founder of ALAN BIRTH. Websites, stores, systems.</p>
+            <div class="label__row label__code" aria-hidden="true"><i id="barcode"></i><span id="styleNo">ZB-FW26-0006</span></div>
+          </div>
+        </div>
       </div>
     </section>
+
 
     <!-- REEL: selected work as a scroll-driven 3D timeline (gianpaolotucci.com) -->
     <section class="reel" id="reel" aria-labelledby="reelTitle">
@@ -194,7 +208,7 @@
     <div class="ftr__row">
       <nav class="ftr__col" aria-label="Footer">
         <span class="lbl">Index</span>
-        <a href="#top">Signal</a><a href="#projects">Projects</a><a href="#lab">Lab</a><a href="#about">About</a><a href="#contact">Contact</a>
+        <a href="#top">Label</a><a href="#projects">Projects</a><a href="#lab">Lab</a><a href="#about">About</a><a href="#contact">Contact</a>
       </nav>
       <div class="ftr__col" id="socials"></div>
       <div class="ftr__col">
@@ -230,8 +244,10 @@
   <noscript><p class="noscript">This portfolio renders its projects from data with JavaScript. Please enable it.</p></noscript>
 
   <script src="assets/js/data.js?v=11" defer></script>
-  <script src="v5/main.js?v=4" defer></script>
-  <script src="v5/gl.js?v=5" defer></script>
+  <script src="v5/main.js?v=6" defer></script>
+  <script src="v5/label.js?v=2" defer></script>
+  <script src="v5/moon.js?v=1" defer></script>
+  <script src="v5/sky.js?v=1" defer></script>
   <script src="v5/lab/core.js?v=1" defer></script>
   <script src="v5/lab/set-0.js?v=1" defer></script>
   <script src="v5/lab/set-a.js?v=1" defer></script>

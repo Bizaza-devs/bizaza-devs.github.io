@@ -89,10 +89,10 @@
     }
     return run;
   }
-  var heroShuffle = shuffleWord($(".signal .word"));
+  var heroShuffle = shuffleWord($(".label__brand"));
   var footShuffle = shuffleWord($(".ftr__word"));
   $(".ftr__word").addEventListener("mouseenter", footShuffle);
-  $("#top").addEventListener("pointerdown", heroShuffle);
+  $("#label").addEventListener("pointerenter", heroShuffle);
 
   /* =========================================================
      PIXEL DISSOLVE (mayakhalil)
@@ -125,6 +125,7 @@
     });
   }
   function hideDissolve() { dz.style.display = "none"; }
+  function bgc() { return getComputedStyle(document.body).backgroundColor || "#18191b"; }
 
   /* =========================================================
      BOOT: system check (mayakhalil)
@@ -274,7 +275,7 @@
       $$("[data-view]").forEach(function (a) { a.classList.toggle("is-on", a.getAttribute("data-view") === v); });
       if (toGrid) { x = 0; vx = -18; kick(); }
     };
-    pixels("in", "#18191b", 280).then(function () { swap(); return pixels("out", "#18191b", 320); });
+    pixels("in", bgc(), 280).then(function () { swap(); return pixels("out", bgc(), 320); });
     if (calm || shot) swap();
   }
   $$("[data-view]").forEach(function (a) { a.addEventListener("click", function () { setView(a.getAttribute("data-view")); }); });
@@ -307,7 +308,7 @@
       $("#caseClose").focus({ preventScroll: true });
       if (!fromHash) history.replaceState(null, "", "#p/" + works[i].id);
     };
-    pixels("in", "#18191b", 260).then(function () { show(); return pixels("out", "#18191b", 300); });
+    pixels("in", bgc(), 260).then(function () { show(); return pixels("out", bgc(), 300); });
     if (calm || shot) show();
   }
   function closeCase() {
@@ -317,7 +318,7 @@
       history.replaceState(null, "", location.pathname + location.search + "#projects");
       if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
     };
-    pixels("in", "#18191b", 220).then(function () { hide(); return pixels("out", "#18191b", 280); });
+    pixels("in", bgc(), 220).then(function () { hide(); return pixels("out", bgc(), 280); });
     if (calm || shot) hide();
   }
   document.addEventListener("click", function (e) {
@@ -451,6 +452,7 @@
       if (k !== active) { active = k; caption(k); }
       $("#reelDot").style.left = (N > 1 ? cur / (N - 1) * 100 : 50) + "%";
       var a = Math.floor(cur), f = cur - a, ca = TINT[list[a].id] || [24, 25, 27], cb = TINT[(list[a + 1] || list[a]).id] || ca, c = mix(ca, cb, f);
+      if (root.getAttribute("data-sky") === "day") c = c.map(function (v, j) { return Math.round(v * .14 + [236, 235, 230][j] * .86); });
       sec.style.setProperty("--reel-bg", "rgb(" + c.join(",") + ")");
       if (Math.abs(target - cur) > .001 || !calm) raf = requestAnimationFrame(frame);
     }
