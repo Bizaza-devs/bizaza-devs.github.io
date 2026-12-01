@@ -95,6 +95,44 @@
   $("#top").addEventListener("pointerdown", heroShuffle);
 
   /* =========================================================
+     IMAGE TRAIL (studioblunt): my sites follow the pointer
+     ========================================================= */
+  var TRAIL = [
+    ["politika360-home", "Politika360"], ["login-signin", "Login Pages"], ["alanbirth", "ALAN BIRTH"], ["portfolio-v4", "Portfolio v4"],
+    ["politika360-schools", "Politika360"], ["login-create", "Login Pages"], ["portfolio-v3", "Portfolio v3"], ["politika360-wide", "Politika360", 1],
+    ["login-reset", "Login Pages"], ["portfolio-v2", "Portfolio v2"], ["alanbirth-wide", "ALAN BIRTH", 1], ["portfolio-v1", "Portfolio v1"]
+  ];
+  (function trail() {
+    var layer = $("#trail"), sig = $("#top");
+    if (!layer || calm || shot) return;
+    // shuffle the deck once, then deal in order so neighbours differ
+    for (var i = TRAIL.length - 1; i > 0; i--) { var j = rnd(i + 1), tmp = TRAIL[i]; TRAIL[i] = TRAIL[j]; TRAIL[j] = tmp; }
+    TRAIL.forEach(function (c) { var im = new Image(); im.src = "v5/img/trail/" + c[0] + ".webp"; });
+    var lx = null, ly = null, acc = 0, k = 0, z = 1, alive = 0;
+    var GAP = matchMedia("(pointer: coarse)").matches ? 70 : 110;
+    function spawn(x, y) {
+      if (alive > 14) return;
+      var c = TRAIL[k++ % TRAIL.length], el = document.createElement("div");
+      el.className = "trail__card" + (c[2] ? " trail__card--wide" : "");
+      el.innerHTML = '<img src="v5/img/trail/' + c[0] + '.webp" alt=""><span>' + esc(c[1]) + "</span>";
+      el.style.zIndex = z++;
+      layer.appendChild(el); alive++;
+      var w = el.offsetWidth, h = el.offsetHeight;
+      el.style.transform = "translate(" + (x - w / 2) + "px," + (y - h / 2) + "px) rotate(" + (Math.random() * 6 - 3).toFixed(1) + "deg)";
+      setTimeout(function () { el.classList.add("out"); }, 900);
+      setTimeout(function () { el.remove(); alive--; }, 1450);
+    }
+    sig.addEventListener("pointermove", function (e) {
+      if (e.target.closest && e.target.closest("button")) return;
+      var r = sig.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+      if (lx === null) { lx = x; ly = y; return; }
+      acc += Math.hypot(x - lx, y - ly); lx = x; ly = y;
+      if (acc > GAP) { acc = 0; spawn(x, y); }
+    }, { passive: true });
+    sig.addEventListener("pointerleave", function () { lx = ly = null; });
+  })();
+
+  /* =========================================================
      PIXEL DISSOLVE (mayakhalil)
      ========================================================= */
   var dz = $("#dissolve"), dctx = dz.getContext("2d");
@@ -231,7 +269,6 @@
     $("#orderBtn").setAttribute("aria-pressed", random);
   }
   $("#orderBtn").addEventListener("click", function () { random = !random; applyOrder(); });
-  $("#shuffleBtn").addEventListener("click", function () { random = true; applyOrder(); });
 
   /* =========================================================
      PROJECTS: grid (drag + inertia + jelly)
