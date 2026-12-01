@@ -89,10 +89,10 @@
     }
     return run;
   }
-  var heroShuffle = shuffleWord($(".label__brand"));
+  var heroEl = $(".label__brand"), heroShuffle = heroEl ? shuffleWord(heroEl) : function () {};
   var footShuffle = shuffleWord($(".ftr__word"));
   $(".ftr__word").addEventListener("mouseenter", footShuffle);
-  $("#label").addEventListener("pointerenter", heroShuffle);
+  if ($("#label")) $("#label").addEventListener("pointerenter", heroShuffle);
 
   /* =========================================================
      PIXEL DISSOLVE (mayakhalil)

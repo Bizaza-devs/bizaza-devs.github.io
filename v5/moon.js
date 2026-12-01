@@ -45,7 +45,7 @@
   var stars = []; for (var sI = 0; sI < 90; sI++) stars.push([Math.random(), Math.random(), Math.random()]);
 
   var W = 0, H = 0, dpr = Math.min(devicePixelRatio || 1, 2), ink = "#e9e8e4";
-  function size() { W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+  function size() { small = matchMedia("(max-width: 700px)").matches; W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
   function readInk() { ink = getComputedStyle(root).getPropertyValue("--moon").trim() || "#e9e8e4"; }
   size(); readInk();
   addEventListener("resize", function () { size(); if (still) draw(8); });
@@ -70,6 +70,7 @@
     }
     // orbit (back half)
     var tilt = -.32, orx = R * 1.42, ory = R * .34, sat = time * .35;
+    window.__moon = { cx: cx, cy: cy, R: R, orx: orx, ory: ory, tilt: tilt, small: small };
     ctx.strokeStyle = ink; ctx.lineWidth = 1; ctx.setLineDash([2, 5]); ctx.globalAlpha = alpha * .35;
     ctx.beginPath(); ctx.ellipse(cx, cy, orx, ory, tilt, Math.PI, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
     // sphere points
