@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Zalan Birtalan — Work</title>
+  <meta name="description" content="Student developer and founder of the streetwear brand ALAN BIRTH. Selected work, live GitHub activity and a downloadable CV.">
+  <meta name="theme-color" content="#151515">
+  <meta property="og:title" content="Zalan Birtalan — Work">
+  <meta property="og:description" content="Student developer, founder of ALAN BIRTH.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://bizaza-devs.github.io/v3/img/portfolio-desktop.webp">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23E1251B'/%3E%3Ctext x='16' y='22' font-family='Futura,Arial,sans-serif' font-weight='900' font-style='italic' font-size='15' fill='white' text-anchor='middle'%3EZB%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,500;0,800;1,800;1,900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <!-- ?v= : bump on every release -->
+  <link rel="stylesheet" href="v3/style.css?v=1">
+  <link rel="stylesheet" href="v2/activity.css?v=2">
+  <script>
+    (function () {
+      var d = document.documentElement, t;
+      d.classList.add("js");
+      if (/[?&]shot=1/.test(location.search)) d.classList.add("shot");
+      try { t = localStorage.getItem("theme"); } catch (e) {}
+      if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+      d.setAttribute("data-theme", t);
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#work">Skip to the work</a>
+
+  <header class="bar" id="top">
+    <a class="bar__home" href="#top" aria-label="Zalan Birtalan, back to top">
+      <span class="box box--sm">Zalan Birtalan</span>
+    </a>
+    <nav class="bar__nav" aria-label="Main">
+      <a href="#work" data-nav="work">Work</a>
+      <a href="#info" data-nav="info">Info</a>
+      <a href="#activity" data-nav="activity">Activity</a>
+      <a href="#contact" data-nav="contact">Contact</a>
+    </nav>
+    <div class="bar__theme" role="group" aria-label="Colour theme">
+      <button type="button" data-theme-set="light">Light</button>
+      <button type="button" data-theme-set="dark">Dark</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO: the box logo is the one loud thing on the page -->
+    <section class="hero" aria-labelledby="heroName">
+      <h1 class="hero__logo" id="heroName"><span class="box box--xl"><span class="box__in">Zalan Birtalan</span></span></h1>
+      <div class="hero__row">
+        <p class="hero__lead" id="heroLead"></p>
+        <p class="hero__meta"><span>Based in</span> <span id="heroPlace"></span><br><span class="js-clock">--:--</span></p>
+        <p class="hero__meta"><span>Now</span> <span id="heroNow"></span></p>
+        <p class="hero__meta hero__cv"><a class="cv-link u" download>Download CV (PDF)</a><br><a class="u" href="#contact">Get in touch</a></p>
+      </div>
+    </section>
+
+    <!-- WORK -->
+    <section class="work" id="work" aria-labelledby="workTitle">
+      <div class="tools">
+        <h2 class="tools__title" id="workTitle">Selected work <span class="tools__count" id="workCount"></span></h2>
+        <div class="tools__group" role="group" aria-label="Filter projects" id="filters"></div>
+        <div class="tools__group tools__view" role="group" aria-label="Layout">
+          <button type="button" class="chk" data-view="grid" aria-pressed="true"><i aria-hidden="true"></i>Grid</button>
+          <button type="button" class="chk" data-view="list" aria-pressed="false"><i aria-hidden="true"></i>List</button>
+        </div>
+      </div>
+
+      <ol class="grid" id="grid" data-view="grid"></ol>
+      <p class="hint" id="workHint">Click a project to open it.</p>
+
+      <div class="repos">
+        <h3 class="repos__title">Latest on GitHub <span class="muted">pulled live, newest first</span></h3>
+        <ol class="repos__list" id="repos"></ol>
+      </div>
+    </section>
+
+    <!-- INFO -->
+    <section class="info" id="info" aria-labelledby="infoTitle">
+      <h2 class="label-col" id="infoTitle">Info</h2>
+      <div class="info__body">
+        <p class="info__about" id="about"></p>
+        <div class="info__tables">
+          <div class="tbl">
+            <h3 class="tbl__h">Timeline</h3>
+            <ol class="tbl__rows" id="timeline"></ol>
+          </div>
+          <div class="tbl">
+            <h3 class="tbl__h">Stack <span class="muted">grey = learning right now</span></h3>
+            <dl class="tbl__rows" id="stack"></dl>
+          </div>
+          <div class="tbl">
+            <h3 class="tbl__h">Outside the screen</h3>
+            <ul class="tbl__rows" id="interests"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACTIVITY (filled by v2/activity.js) -->
+    <section class="activity" id="activity" aria-labelledby="actTitle">
+      <h2 class="label-col" id="actTitle">Activity</h2>
+      <div class="activity__body">
+        <p class="activity__sub">Code on GitHub and building with Claude, every day. <a class="u" id="ghProfile" target="_blank" rel="noopener"></a></p>
+        <div id="activityV2"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- CONTACT / FOOTER: the light block -->
+  <footer class="foot" id="contact" aria-labelledby="contactTitle">
+    <div class="foot__grid">
+      <div><span class="box box--sm">Zalan Birtalan</span></div>
+      <div class="foot__main">
+        <h2 class="foot__title" id="contactTitle">Internships, collaborations, or just a hello.</h2>
+        <div class="foot__mailrow">
+          <a class="foot__mail" id="mail"></a>
+          <button type="button" class="foot__copy" id="copyMail">Copy</button>
+        </div>
+      </div>
+      <ul class="foot__links" id="links"></ul>
+      <p class="foot__place"><span id="footPlace"></span><br><span class="js-clock">--:--</span></p>
+    </div>
+    <div class="foot__base">
+      <span>© <span id="year"></span> Zalan Birtalan</span>
+      <span>Hand-built in plain HTML, CSS &amp; JavaScript</span>
+      <span>Updated <span id="updated"></span> · <a class="u" href="v2.html">v2</a> · <a class="u" href="v1.html">v1</a></span>
+    </div>
+  </footer>
+
+  <!-- PROJECT VIEW (opens over the page; deep link: #work/<id>) -->
+  <div class="pv" id="pv" role="dialog" aria-modal="true" aria-labelledby="pvTitle" hidden>
+    <div class="pv__bar">
+      <span class="box box--sm" aria-hidden="true">Zalan Birtalan</span>
+      <span class="pv__pos" id="pvPos"></span>
+      <button type="button" class="pv__close" id="pvClose">Close <kbd>Esc</kbd></button>
+    </div>
+    <div class="pv__scroll" id="pvScroll">
+      <div class="pv__meta" id="pvMeta"></div>
+      <div class="pv__body">
+        <div class="pv__media" id="pvMedia"></div>
+        <aside class="pv__text" id="pvText"></aside>
+      </div>
+      <nav class="pv__nav" aria-label="Other projects">
+        <button type="button" id="pvPrev"><kbd>←</kbd> <span></span></button>
+        <button type="button" id="pvNext"><span></span> <kbd>→</kbd></button>
+      </nav>
+    </div>
+  </div>
+
+  <!-- cursor tag over project images (desktop only) -->
+  <div class="tag-cursor" id="tagCursor" aria-hidden="true"><span class="box box--sm">View</span></div>
+  <!-- list view: floating preview -->
+  <div class="peek" id="peek" aria-hidden="true"><img alt=""></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <noscript><p class="noscript">This portfolio renders from data with JavaScript. Please enable it.</p></noscript>
+
+  <script src="assets/js/data.js?v=9" defer></script>
+  <script src="assets/js/github.js?v=8" defer></script>
+  <script src="v3/main.js?v=1" defer></script>
+  <script src="v2/activity.js?v=2" defer></script>
+</body>
+</html>

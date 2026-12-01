@@ -4,6 +4,7 @@ Build the project images for the v3 site (v3/img/*.webp).
   python scripts/build-covers.py            # everything
   python scripts/build-covers.py graph      # only the Second Brain graph
   python scripts/build-covers.py shots      # only the browser screenshots
+  python scripts/build-covers.py shots politika360 loginpages   # only shots whose name starts with these
 
 - Screenshots: headless Chrome (alanbirth.com, the Vivaldi panel, this site
   served on http://localhost:5173 — start `python -m http.server 5173` first).
@@ -39,6 +40,12 @@ SHOTS = [
     ("portfolio-cover", "http://localhost:5173/?shot=1", (720, 900), 5 / 3),
     ("portfolio-desktop", "http://localhost:5173/?shot=1", (1440, 900), 1.25),
     ("portfolio-mobile", "http://localhost:5173/?shot=1", (500, 1000), 2),
+    ("politika360-cover", "https://bizaza-devs.github.io/politika360/", (720, 900), 5 / 3),
+    ("politika360-desktop", "https://bizaza-devs.github.io/politika360/", (1440, 900), 1.25),
+    ("politika360-mobile", "https://bizaza-devs.github.io/politika360/", (500, 1000), 2),
+    ("loginpages-cover", "https://bizaza-devs.github.io/login-pages/", (720, 900), 5 / 3),
+    ("loginpages-desktop", "https://bizaza-devs.github.io/login-pages/", (1440, 900), 1.25),
+    ("loginpages-mobile", "https://bizaza-devs.github.io/login-pages/", (500, 1000), 2),
 ]
 
 
@@ -48,14 +55,16 @@ def save(im, name, q=82):
     print(f"  {p.relative_to(ROOT)}  {im.size[0]}x{im.size[1]}  {p.stat().st_size // 1024} KB")
 
 
-def shots():
+def shots(only=None):
     if not CHROME:
         sys.exit("Chrome / Edge not found")
     tmp = Path(tempfile.mkdtemp())
     for name, url, (w, h), dsf in SHOTS:
+        if only and not any(name.startswith(o) for o in only):
+            continue
         png = tmp / f"{name}.png"
         subprocess.run([
-            CHROME, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--mute-audio",
+            CHROME, "--headless=new", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--hide-scrollbars", "--mute-audio",
             f"--user-data-dir={tmp / ('p-' + name)}", "--virtual-time-budget=9000",
             f"--force-device-scale-factor={dsf}", f"--window-size={w},{h}",
             f"--screenshot={png}", url,
@@ -173,4 +182,4 @@ def graph():
 if __name__ == "__main__":
     what = sys.argv[1:] or ["graph", "shots"]
     if "graph" in what: graph()
-    if "shots" in what: shots()
+    if "shots" in what: shots([w for w in what if w not in ("graph", "shots")] or None)

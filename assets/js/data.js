@@ -46,8 +46,79 @@ window.PORTFOLIO = {
     { value: "age", unit: "yrs", label: "Age", note: "born October 2009", color: "mint" }
   ],
 
-  /* status: live | building */
+  /* status: live | building · date: shown as "2026 11.30" in v4 · archived: true = left out of v4 */
   projects: [
+    {
+      id: "politika360", accent: "amber",
+      name: "Politika360",
+      tags: ["Web", "AI"],
+      cover: "v3/img/politika360-cover.webp",
+      images: [
+        { src: "v3/img/politika360-desktop.webp", alt: "Politika360 on desktop: the live news feed with the most-covered story of the day", w: 1800, h: 1125 },
+        { src: "v3/img/politika360-mobile.webp", alt: "Politika360 on a phone", w: 1000, h: 2000 }
+      ],
+      year: "2026",
+      date: "2026-11-30",
+      status: "live",
+      kind: "News app · AI explainer · School project",
+      summary: "A political news app for 16–25 year olds: Hungarian and EU politics, short and neutral. Highlight anything you don't understand and it gets explained — in plain words, with an everyday example, a small chart when it helps, and every claim tied to an official source.",
+      cvSummary: "Neutral political news app for 16–25 year olds: highlight any term and it gets explained with an example and official sources. Next.js static export on GitHub Pages.",
+      role: "Concept, design & development",
+      stack: ["Next.js", "Tailwind", "TypeScript", "Highlight API", "GitHub Pages"],
+      metrics: [
+        { k: "outlets tracked", v: "13" },
+        { k: "EU states mapped", v: "27" },
+        { k: "sources", v: "54+" }
+      ],
+      links: [{ label: "bizaza-devs.github.io/politika360", url: "https://bizaza-devs.github.io/politika360/" }],
+      repo: "politika360"
+    },
+    {
+      id: "purpleteam", accent: "indigo",
+      name: "Claude PurpleTeam",
+      tags: ["Systems", "AI"],
+      cover: null,
+      images: [],
+      year: "2026",
+      date: "2026-11-26",
+      status: "live",
+      kind: "Claude Code plugin · Security",
+      summary: "A purple-team skill bundle for Claude Code: published-test adversary emulation (Atomic Red Team, Caldera, Stratus) wired to detection engineering, alert triage, incident response, threat hunting, forensics and hardening.",
+      cvSummary: "Purple-team skill bundle for Claude Code: adversary emulation wired to detection, triage, IR, hunting, DFIR and hardening. 53 skills, 19 commands.",
+      role: "Design & writing",
+      stack: ["Claude Code", "Markdown", "Sigma", "KQL", "MITRE ATT&CK"],
+      metrics: [
+        { k: "skills", v: "53" },
+        { k: "commands", v: "19" },
+        { k: "subagents", v: "7" }
+      ],
+      links: [],
+      repo: "Claude-PurpleTeam"
+    },
+    {
+      id: "loginpages", accent: "sky",
+      name: "Login Pages",
+      tags: ["Web"],
+      cover: "v3/img/loginpages-cover.webp",
+      images: [
+        { src: "v3/img/loginpages-desktop.webp", alt: "The sign-in page on desktop", w: 1800, h: 1125 },
+        { src: "v3/img/loginpages-mobile.webp", alt: "The sign-in page on a phone", w: 1000, h: 2000 }
+      ],
+      year: "2026",
+      date: "2026-11-24",
+      status: "live",
+      kind: "UI kit · Accessibility",
+      summary: "Sign-in, create-account and reset-password pages in plain HTML, CSS and JavaScript. Accessible forms with live validation, a password-strength meter, dark and light themes — and zero dependencies.",
+      cvSummary: "Accessible sign-in, sign-up and reset pages in plain HTML, CSS and JS: live validation, dark/light, zero dependencies.",
+      role: "Design & development",
+      stack: ["HTML", "CSS", "JavaScript", "ARIA"],
+      metrics: [
+        { k: "pages", v: "3" },
+        { k: "dependencies", v: "0" }
+      ],
+      links: [{ label: "bizaza-devs.github.io/login-pages", url: "https://bizaza-devs.github.io/login-pages/" }],
+      repo: "login-pages"
+    },
     {
       id: "alanbirth", accent: "amber",
       name: "ALAN BIRTH",
@@ -58,6 +129,7 @@ window.PORTFOLIO = {
         { src: "v3/img/alanbirth-mobile.webp", alt: "alanbirth.com on a phone", w: 1000, h: 2000 }
       ],
       year: "2025 —",
+      date: "2025",
       status: "building",
       kind: "Brand · E-commerce · Web development",
       summary: "My own streetwear brand, run end to end. I designed and built the website myself: a custom Shopify OS 2.0 theme with a liquid-glass mobile layer — capsule header, product scroller, cart card — shipped in 26 documented versions. Alongside it: brand identity, label system, production and the launch of Collection 01 — FW26.",
@@ -74,7 +146,7 @@ window.PORTFOLIO = {
       repo: null
     },
     {
-      id: "secondbrain", accent: "indigo",
+      id: "secondbrain", accent: "indigo", date: "2026-11-23",
       name: "Second Brain",
       tags: ["Systems"],
       cover: "v3/img/secondbrain-cover.webp",
@@ -96,7 +168,7 @@ window.PORTFOLIO = {
       repo: null
     },
     {
-      id: "portfolio", accent: "mint",
+      id: "portfolio", accent: "mint", date: "2026-11-23",
       name: "This portfolio",
       tags: ["Web"],
       cover: "v3/img/portfolio-cover.webp",
@@ -118,7 +190,7 @@ window.PORTFOLIO = {
       repo: "bizaza-devs.github.io"
     },
     {
-      id: "vivaldi", accent: "sky",
+      id: "vivaldi", accent: "sky", archived: true,
       name: "Vivaldi Workspace",
       tags: ["Web", "Systems"],
       cover: "v3/img/vivaldi-cover.webp",

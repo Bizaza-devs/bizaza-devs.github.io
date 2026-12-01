@@ -1,13 +1,15 @@
 # bizaza-devs.github.io
 
-<img alt="Portfolio v3: a red box logo over a lookbook-style grid of projects" src="v3/img/portfolio-desktop.webp">
+<img alt="Portfolio v4: the BIZAZA wordmark over a WebGL glass prism" src="v3/img/portfolio-desktop.webp">
 
 Personal portfolio of **Zalan Birtalan** — student developer, founder of ALAN BIRTH.
 
-**v3 — index.** The work is the home page: a giant red box logo (streetwear, on purpose), then a lookbook grid of projects in small uppercase mono. Click a project and it opens full-screen with its screenshots, role, numbers and stack — Esc closes, ← → flips through, and every project has its own link (`#work/alanbirth`). Still plain HTML, CSS and JavaScript, no build step.
+**v4 — studio.** Black, one huge wordmark over a real-time WebGL glass prism (a single fragment shader, no libraries), numbered sections (/01 studio · /02 works · /03 about · /04 services · /05 contact), full-screen works that stack as you scroll with a "See live" row for every site, and a dated index of all projects — Politika360, Login Pages, ALAN BIRTH, Claude PurpleTeam, Second Brain and this site. Inspired by studio sites like alche.studio and propagande.studio. Still plain HTML, CSS and JavaScript, no build step.
+
+Earlier designs stay online: [`v3.html`](v3.html) (index), [`v2.html`](v2.html) (editorial), [`v1.html`](v1.html) (aurora).
 
 ## Features
-- All content in one file: [`assets/js/data.js`](assets/js/data.js) (the site, `v2.html`, `v1.html` and the CV all render from it)
+- All content in one file: [`assets/js/data.js`](assets/js/data.js) (the site, `v3.html`, `v2.html`, `v1.html` and the CV all render from it; `archived: true` keeps a project out of v4)
 - Work grid with filters (All / Web / Systems / Brand, with counts) and a Grid / List switch; the list shows a floating preview under the cursor
 - Project view over the page: real screenshots, role, category, metrics, stack, previous / next, deep links, keyboard and back-button support
 - Project images built by [`scripts/build-covers.py`](scripts/build-covers.py): headless-Chrome screenshots of alanbirth.com, the Vivaldi panel and this site, plus the **real link graph of my Obsidian vault** (dots and lines only, no note names)
@@ -22,7 +24,8 @@ Personal portfolio of **Zalan Birtalan** — student developer, founder of ALAN 
 ## Structure
 | Path | What |
 |---|---|
-| `index.html`, `v3/` | the live site (v3) — `v3/style.css`, `v3/main.js`, images in `v3/img/` |
+| `index.html`, `v4/` | the live site (v4) — `v4/style.css`, `v4/main.js`, `v4/gl.js` (WebGL hero) |
+| `v3.html`, `v3/` | the "index" design, kept for reference; project images live in `v3/img/` (`scripts/build-covers.py`) |
 | `v2.html`, `v2/` | the "editorial" design, kept for reference (`v2/activity.{js,css}` is still used by v3) |
 | `v1.html`, `assets/css`, `assets/js/main.js` | the first "Aurora" design, kept for reference |
 | `assets/js/data.js`, `assets/js/github.js`, `data/claude.json` | shared data |
