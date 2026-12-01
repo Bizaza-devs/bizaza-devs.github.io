@@ -301,21 +301,49 @@ ol, ul { padding: 0; list-style: none; }
 .signal.is-light .signal__copy .px { color: #18191b; text-shadow: none; }
 .signal.is-light .signal__scan { opacity: .35; }
 
-/* ---------- image trail (studioblunt): sites follow the pointer ---------- */
-.trail { position: absolute; inset: 0; z-index: 2; pointer-events: none; overflow: hidden; }
-.trail__card {
-  position: absolute; left: 0; top: 0; width: clamp(130px, 14vw, 220px); aspect-ratio: 3 / 5; border-radius: 8px; overflow: hidden;
-  background: #111; box-shadow: 0 20px 60px rgba(0,0,0,.45); will-change: transform, opacity;
-  animation: trail-in .45s cubic-bezier(.2,.8,.2,1) both;
-}
-.trail__card--wide { width: clamp(200px, 22vw, 340px); aspect-ratio: 64 / 45; }
-.trail__card img { width: 100%; height: 100%; object-fit: cover; }
-.trail__card span { position: absolute; left: 8px; bottom: 7px; font: 500 9px var(--mono); text-transform: uppercase; letter-spacing: .05em; color: #fff; background: rgba(0,0,0,.65); padding: 2px 6px; border-radius: 99px; }
-.trail__card.out { animation: trail-out .5s cubic-bezier(.6,0,.4,1) forwards; }
-@keyframes trail-in { from { opacity: 0; scale: .55; } to { opacity: 1; scale: 1; } }
-@keyframes trail-out { to { opacity: 0; scale: .12; border-radius: 2px; } }
 
 /* lab bar */
 .lab__bar { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; }
 .signal.is-light .word { color: #18191b; mix-blend-mode: normal; }
 .signal.is-light .signal__copy .px { background: rgba(233,232,228,.88); display: inline-block; padding: 4px 6px; }
+
+/* ---------- REEL (gianpaolotucci): scroll-driven 3D timeline ---------- */
+.reel { position: relative; height: calc(var(--n, 6) * 80vh + 100vh); background: var(--reel-bg, #18191b); }
+.reel__stage { position: sticky; top: 0; height: 100svh; overflow: hidden; perspective: 1100px; perspective-origin: 50% 42%; }
+.reel__dots { position: absolute; inset: 0; pointer-events: none; opacity: .5;
+  background-image: radial-gradient(rgba(233,232,228,.22) 1px, transparent 1.2px); background-size: 28px 28px; }
+.reel__title { position: absolute; left: var(--pad); top: 58px; z-index: 5; color: var(--fg); }
+.reel__title .px { color: var(--red); margin-right: 8px; }
+.reel__count { position: absolute; right: var(--pad); top: 58px; z-index: 5; font-variant-numeric: tabular-nums; }
+.reel__count span:first-child { color: var(--fg); }
+.reel__space { position: absolute; left: 50%; top: 44%; width: 0; height: 0; transform-style: preserve-3d; }
+.rcard { position: absolute; left: 0; top: 0; transform-style: preserve-3d; will-change: transform, opacity; backface-visibility: hidden; }
+.rcard img { display: block; width: 100%; height: auto; border-radius: 4px; box-shadow: 0 30px 80px rgba(0,0,0,.45); user-select: none; -webkit-user-drag: none; }
+.rcard--main { width: min(42vw, 620px); cursor: pointer; }
+.rcard--tall { width: min(22vw, 320px); }
+.rcard--sat { width: min(14vw, 200px); pointer-events: none; }
+.rcard--sat img { filter: saturate(.6); }
+.rcard__dim, .rcard__tag { position: absolute; font: 400 10px var(--mono); text-transform: uppercase; letter-spacing: .05em; color: var(--dim); white-space: nowrap; transition: opacity .4s; opacity: 0; }
+.rcard__dim { right: 0; top: -18px; }
+.rcard__tag { left: 0; bottom: -18px; color: var(--fg); }
+.rcard--main::before, .rcard--main::after { content: ""; position: absolute; inset: -10px; pointer-events: none; opacity: 0; transition: opacity .4s;
+  background:
+    linear-gradient(var(--fg), var(--fg)) left top / 12px 1px no-repeat, linear-gradient(var(--fg), var(--fg)) left top / 1px 12px no-repeat,
+    linear-gradient(var(--fg), var(--fg)) right top / 12px 1px no-repeat, linear-gradient(var(--fg), var(--fg)) right top / 1px 12px no-repeat,
+    linear-gradient(var(--fg), var(--fg)) left bottom / 12px 1px no-repeat, linear-gradient(var(--fg), var(--fg)) left bottom / 1px 12px no-repeat,
+    linear-gradient(var(--fg), var(--fg)) right bottom / 12px 1px no-repeat, linear-gradient(var(--fg), var(--fg)) right bottom / 1px 12px no-repeat; }
+.rcard--main::after { display: none; }
+.rcard.is-on::before, .rcard.is-on .rcard__dim, .rcard.is-on .rcard__tag { opacity: 1; }
+.reel__cap { position: absolute; left: 0; right: 0; bottom: 74px; z-index: 5; text-align: center; padding: 0 var(--pad); pointer-events: none; }
+.reel__year { font-size: clamp(22px, 2.4vw, 34px); letter-spacing: .04em; }
+.reel__kind { margin: 6px 0 8px; }
+.reel__line { font: 400 clamp(17px, 1.6vw, 24px)/1.25 var(--sans); letter-spacing: -.02em; max-width: 30ch; margin: 0 auto; }
+.reel__scrub { position: absolute; left: 50%; bottom: 34px; width: min(560px, 80vw); height: 14px; transform: translateX(-50%); z-index: 5; cursor: pointer;
+  background: linear-gradient(var(--line-2), var(--line-2)) center / 100% 1px no-repeat; }
+.reel__scrub b { position: absolute; top: 3px; width: 1px; height: 8px; background: var(--dim); }
+.reel__dot { position: absolute; top: 2px; left: 0; width: 26px; height: 10px; margin-left: -13px; border-radius: 99px; background: var(--red); box-shadow: 0 0 14px rgba(225,37,27,.6); }
+@media (max-width: 700px) {
+  .rcard--main { width: 76vw; } .rcard--tall { width: 46vw; } .rcard--sat { width: 30vw; }
+  .reel__cap { bottom: 62px; } .reel__space { top: 40%; }
+}
+.calm .reel { height: auto; } .calm .reel__stage { position: relative; }

@@ -102,7 +102,7 @@
   /* channels */
   var CH = ["Thermal", "Smoke", "Signal", "Ink", "Bone"], mode = 0;
   // every visit is a new signal: random channel, seed, density, hue, warp and zoom
-  var R = Math.random, P = { seed: [R() * 40 - 20, R() * 40 - 20], bands: 16 + R() * 18, hue: R(), warp: 1.5 + R() * 1.3, zoom: .75 + R() * .7 };
+  var R = Math.random, P = { seed: [R() * 40 - 20, R() * 40 - 20], bands: 14 + R() * 14, hue: R(), warp: 1.5 + R() * 1.3, zoom: .75 + R() * .7 };
   var seedTag = document.getElementById("hudSeed");
   if (seedTag) seedTag.textContent = (R() * 0xffff | 0).toString(16).toUpperCase().padStart(4, "0");
   var chanNo = document.getElementById("chanNo"), chanName = document.getElementById("chanName");

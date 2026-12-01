@@ -95,44 +95,6 @@
   $("#top").addEventListener("pointerdown", heroShuffle);
 
   /* =========================================================
-     IMAGE TRAIL (studioblunt): my sites follow the pointer
-     ========================================================= */
-  var TRAIL = [
-    ["politika360-home", "Politika360"], ["login-signin", "Login Pages"], ["alanbirth", "ALAN BIRTH"], ["portfolio-v4", "Portfolio v4"],
-    ["politika360-schools", "Politika360"], ["login-create", "Login Pages"], ["portfolio-v3", "Portfolio v3"], ["politika360-wide", "Politika360", 1],
-    ["login-reset", "Login Pages"], ["portfolio-v2", "Portfolio v2"], ["alanbirth-wide", "ALAN BIRTH", 1], ["portfolio-v1", "Portfolio v1"]
-  ];
-  (function trail() {
-    var layer = $("#trail"), sig = $("#top");
-    if (!layer || calm || shot) return;
-    // shuffle the deck once, then deal in order so neighbours differ
-    for (var i = TRAIL.length - 1; i > 0; i--) { var j = rnd(i + 1), tmp = TRAIL[i]; TRAIL[i] = TRAIL[j]; TRAIL[j] = tmp; }
-    TRAIL.forEach(function (c) { var im = new Image(); im.src = "v5/img/trail/" + c[0] + ".webp"; });
-    var lx = null, ly = null, acc = 0, k = 0, z = 1, alive = 0;
-    var GAP = matchMedia("(pointer: coarse)").matches ? 70 : 110;
-    function spawn(x, y) {
-      if (alive > 14) return;
-      var c = TRAIL[k++ % TRAIL.length], el = document.createElement("div");
-      el.className = "trail__card" + (c[2] ? " trail__card--wide" : "");
-      el.innerHTML = '<img src="v5/img/trail/' + c[0] + '.webp" alt=""><span>' + esc(c[1]) + "</span>";
-      el.style.zIndex = z++;
-      layer.appendChild(el); alive++;
-      var w = el.offsetWidth, h = el.offsetHeight;
-      el.style.transform = "translate(" + (x - w / 2) + "px," + (y - h / 2) + "px) rotate(" + (Math.random() * 6 - 3).toFixed(1) + "deg)";
-      setTimeout(function () { el.classList.add("out"); }, 900);
-      setTimeout(function () { el.remove(); alive--; }, 1450);
-    }
-    sig.addEventListener("pointermove", function (e) {
-      if (e.target.closest && e.target.closest("button")) return;
-      var r = sig.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
-      if (lx === null) { lx = x; ly = y; return; }
-      acc += Math.hypot(x - lx, y - ly); lx = x; ly = y;
-      if (acc > GAP) { acc = 0; spawn(x, y); }
-    }, { passive: true });
-    sig.addEventListener("pointerleave", function () { lx = ly = null; });
-  })();
-
-  /* =========================================================
      PIXEL DISSOLVE (mayakhalil)
      ========================================================= */
   var dz = $("#dissolve"), dctx = dz.getContext("2d");
@@ -380,6 +342,124 @@
   }
   addEventListener("hashchange", fromHash);
   fromHash();
+
+  /* =========================================================
+     REEL (gianpaolotucci): selected work, scroll-driven 3D timeline
+     ========================================================= */
+  (function reel() {
+    var sec = $("#reel"), space = $("#reelSpace");
+    if (!sec || !space) return;
+    var LINE = {
+      alanbirth: "A streetwear brand, and the store it runs on.",
+      secondbrain: "A vault that remembers for me.",
+      portfolio: "Five designs and counting.",
+      loginpages: "Three sign-in pages. Zero dependencies.",
+      purpleteam: "53 skills for hunting, triage and response.",
+      politika360: "Politics, explained in plain words."
+    };
+    var SATS = {
+      alanbirth: ["v3/img/alanbirth-mobile.webp", "v5/img/trail/alanbirth-wide.webp"],
+      secondbrain: ["v3/img/secondbrain-cover.webp"],
+      portfolio: ["v5/img/trail/portfolio-v3.webp", "v5/img/trail/portfolio-v1.webp"],
+      loginpages: ["v5/img/trail/login-create.webp", "v5/img/trail/login-reset.webp"],
+      purpleteam: ["v5/img/lab-signal.webp"],
+      politika360: ["v5/img/trail/politika360-schools.webp", "v3/img/politika360-mobile.webp"]
+    };
+    var TINT = { alanbirth: [20, 22, 31], secondbrain: [24, 21, 40], portfolio: [31, 21, 21], loginpages: [15, 29, 28], purpleteam: [27, 18, 38], politika360: [30, 27, 15] };
+    var list = works.slice().sort(function (a, b) { return String(a.date || a.year).localeCompare(String(b.date || b.year)); });
+    var N = list.length;
+    sec.style.setProperty("--n", N);
+    $("#reelTotal").textContent = pad(N);
+
+    var els = [];
+    list.forEach(function (p, i) {
+      var desk = (p.images || []).filter(function (im) { return im.w > im.h; })[0];
+      var src = desk ? desk.src : p.cover, w = desk ? desk.w : 1200, h = desk ? desk.h : 1500;
+      if (p.id === "purpleteam") { w = 688; h = 1024; }
+      var main = document.createElement("a");
+      main.className = "rcard rcard--main" + (w < h ? " rcard--tall" : "");
+      main.href = "#p/" + p.id;
+      main.setAttribute("aria-label", p.name + " — open the project");
+      main.innerHTML = '<img src="' + esc(src) + '" alt="" loading="lazy" decoding="async" draggable="false">' +
+        '<span class="rcard__dim">' + w + " × " + h + "</span>" +
+        '<span class="rcard__tag">' + esc(p.name) + " · " + esc(year(p)) + "</span>";
+      space.appendChild(main);
+      els.push({ el: main, i: i, ox: 0, oy: 0, z: 0, main: true });
+      (SATS[p.id] || []).forEach(function (s, k) {
+        var sat = document.createElement("div");
+        sat.className = "rcard rcard--sat"; sat.setAttribute("aria-hidden", "true");
+        sat.innerHTML = '<img src="' + esc(s) + '" alt="" loading="lazy" decoding="async" draggable="false">';
+        space.appendChild(sat);
+        var side = (i + k) % 2 ? 1 : -1;
+        els.push({ el: sat, i: i, ox: k ? -side * .5 : side * .46, oy: k ? .04 : -.22, z: k ? -260 : -480, main: false, seed: i * 3 + k });
+      });
+    });
+
+    var scrub = $("#reelScrub");
+    for (var i = 0; i < N; i++) { var b = document.createElement("b"); b.style.left = (N > 1 ? i / (N - 1) * 100 : 50) + "%"; scrub.appendChild(b); }
+    function goTo(k) {
+      var top = sec.getBoundingClientRect().top + scrollY, len = sec.offsetHeight - innerHeight;
+      scrollTo({ top: top + len * (k / Math.max(1, N - 1)), behavior: calm ? "auto" : "smooth" });
+    }
+    scrub.addEventListener("click", function (e) {
+      var r = scrub.getBoundingClientRect();
+      goTo(Math.round((e.clientX - r.left) / r.width * (N - 1)));
+    });
+
+    var cur = 0, target = 0, active = -1, raf = 0, S = 600, H = 400;
+    function measure() { S = innerWidth * (innerWidth < 700 ? .9 : .5); H = innerHeight; }
+    measure(); addEventListener("resize", function () { measure(); kick(); });
+
+    function scramble(el, text) {
+      if (calm || shot) { el.textContent = text; return; }
+      var t0 = performance.now();
+      (function f(t) {
+        var k = Math.min(1, (t - t0) / 420), n = Math.floor(k * text.length), out = text.slice(0, n);
+        for (var j = n; j < text.length; j++) out += text[j] === " " ? " " : GLYPHS[rnd(GLYPHS.length)];
+        el.textContent = out;
+        if (k < 1) requestAnimationFrame(f);
+      })(t0);
+    }
+    function caption(k) {
+      var p = list[k], d = String(p.date || p.year), parts = d.split("-");
+      scramble($("#reelYear"), parts[0] + (parts[1] ? " " + parts[1] + (parts[2] ? "." + parts[2] : "") : ""));
+      scramble($("#reelKind"), p.name + " · " + type(p));
+      scramble($("#reelLine"), LINE[p.id] || p.kind);
+      $("#reelNo").textContent = pad(k + 1);
+      els.forEach(function (e) { if (e.main) e.el.classList.toggle("is-on", e.i === k); });
+    }
+    function mix(a, b, k) { return [0, 1, 2].map(function (j) { return Math.round(a[j] + (b[j] - a[j]) * k); }); }
+
+    function progress() {
+      var r = sec.getBoundingClientRect(), len = sec.offsetHeight - innerHeight;
+      return Math.max(0, Math.min(1, -r.top / Math.max(1, len))) * (N - 1);
+    }
+    function frame(t) {
+      raf = 0;
+      cur += (target - cur) * (calm ? 1 : .1);
+      var camX = cur * S, time = t / 1000;
+      els.forEach(function (e) {
+        var x = e.i * S + e.ox * S - camX, y = e.oy * H, dist = x / S;
+        var ry = Math.max(-1.6, Math.min(1.6, dist)) * -34;
+        var fl = e.main ? 0 : Math.sin(time * .8 + e.seed) * 8;
+        var w = e.el.offsetWidth, h = e.el.offsetHeight;
+        e.el.style.transform = "translate3d(" + (x - w / 2).toFixed(1) + "px," + (y - h / 2 + fl).toFixed(1) + "px," + (e.z - Math.abs(dist) * 260).toFixed(1) + "px) rotateY(" + ry.toFixed(2) + "deg)";
+        var o = e.main ? 1 - Math.min(1, Math.abs(dist)) * .6 : .38 - Math.min(.3, Math.abs(dist) * .15);
+        e.el.style.opacity = Math.abs(dist) > 2.6 ? 0 : o.toFixed(3);
+      });
+      var k = Math.round(cur);
+      if (k !== active) { active = k; caption(k); }
+      $("#reelDot").style.left = (N > 1 ? cur / (N - 1) * 100 : 50) + "%";
+      var a = Math.floor(cur), f = cur - a, ca = TINT[list[a].id] || [24, 25, 27], cb = TINT[(list[a + 1] || list[a]).id] || ca, c = mix(ca, cb, f);
+      sec.style.setProperty("--reel-bg", "rgb(" + c.join(",") + ")");
+      if (Math.abs(target - cur) > .001 || !calm) raf = requestAnimationFrame(frame);
+    }
+    var visible = false;
+    function kick() { target = progress(); if (!raf && (visible || calm || shot)) raf = requestAnimationFrame(frame); }
+    addEventListener("scroll", kick, { passive: true });
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible) kick(); else if (raf) { cancelAnimationFrame(raf); raf = 0; } }).observe(sec);
+    target = progress(); cur = target; frame(performance.now());
+  })();
 
   /* =========================================================
      ABOUT + CONTACT
