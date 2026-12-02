@@ -4,7 +4,7 @@
 
 Personal portfolio of **Zalan Birtalan** — student developer, founder of ALAN BIRTH.
 
-**v5.3 — mission patch & moon.** The landing is an embroidered mission patch (random colourway every visit) orbiting a dotted moon after rmoon.me, lit by the **real moon phase of today**; click it to flip it over. Scrolling lands the patch on the moon, dives in, and the moon becomes a curved field of words — notes, facts and milestones — you fly over (after labs.griflan.com). The projects live in the sideways 3D reel below. The whole site follows the visitor's time of day — night, dawn, day, dusk — like flyshare.design, with a header switch to pin Day or Night.
+**v5.4 — dot wordmark.** The moon is gone. The landing is now one screen: BIZAZA as a field of a few thousand dots (`v5/hero.js`, one canvas, no libraries). The dots assemble after the boot, jump away from the pointer and turn red while they are disturbed, a click sends a shockwave through them, and scrolling scatters them upwards into the work reel. Colours still follow the visitor's time of day — night, dawn, day, dusk — with a header switch to pin Day or Night.
 
 **v5 — remix.** Three studio sites melted into one: a Maya Khalil-style system-check boot that dissolves pixel by pixel, a thermal contour shader you can bend with the pointer and melt with a click (three channels), a new random signal on every visit (channel, seed, density, hue — five channels), then a scroll-driven 3D timeline of selected work in the spirit of gianpaolotucci.com (cards turn and drift through depth, the caption decodes, the background tints per project, a scrubber jumps between them), a calm project list whose **Order ⇄ Random** toggle re-types every column with a block cursor, a draggable jelly grid view, a Lab of 40 pieces (39 live canvas experiments in `v5/lab/*.js` + a poster) of which 4 random ones are shown, and a Propagande-style full-screen case view with a See live row. Two images were generated with Higgsfield. Still plain HTML, CSS and JavaScript, no build step.
 
@@ -28,7 +28,7 @@ Earlier designs stay online: [`v4.html`](v4.html) (studio), [`v3.html`](v3.html)
 ## Structure
 | Path | What |
 |---|---|
-| `index.html`, `v5/` | the live site (v5) — `v5/style.css`, `v5/main.js`, `v5/gl.js` (thermal shader), `v5/lab.js` (experiments), `v5/img/` |
+| `index.html`, `v5/` | the live site (v5) — `v5/style.css`, `v5/main.js`, `v5/hero.js` (dot wordmark), `v5/sky.js` (time-of-day theme), `v5/lab.js` (experiments), `v5/img/` |
 | `v4.html`, `v4/` | the "studio" design (WebGL prism), kept for reference |
 | `v3.html`, `v3/` | the "index" design, kept for reference; project images live in `v3/img/` (`scripts/build-covers.py`) |
 | `v2.html`, `v2/` | the "editorial" design, kept for reference (`v2/activity.{js,css}` is still used by v3) |

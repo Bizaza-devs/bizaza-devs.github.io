@@ -136,6 +136,8 @@
   function startPage() {
     $$("[data-type]").forEach(typeOnView);
     if (!calm && !shot) setTimeout(heroShuffle, 200);
+    window.__pageStarted = true;
+    dispatchEvent(new Event("pagestart")); // hero.js assembles the wordmark now, not behind the boot
   }
   if (calm || shot || seen) {
     root.classList.add("no-boot"); startPage();
