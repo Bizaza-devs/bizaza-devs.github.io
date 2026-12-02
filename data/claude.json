@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-01T10:45:35+01:00",
+  "generated": "2026-12-02T08:23:27+01:00",
   "timezone": "Europe/Budapest",
   "days": [
     {
@@ -97,13 +97,25 @@
       "prompts": 17,
       "sessions": 6,
       "tokens": 5207788
+    },
+    {
+      "date": "2026-12-01",
+      "prompts": 13,
+      "sessions": 1,
+      "tokens": 2245227
+    },
+    {
+      "date": "2026-12-02",
+      "prompts": 1,
+      "sessions": 1,
+      "tokens": 186182
     }
   ],
   "totals": {
-    "prompts": 242,
-    "sessions": 66,
-    "tokens": 31810441,
-    "activeDays": 16,
+    "prompts": 256,
+    "sessions": 68,
+    "tokens": 34241850,
+    "activeDays": 18,
     "firstDay": "2026-11-02"
   }
 }
